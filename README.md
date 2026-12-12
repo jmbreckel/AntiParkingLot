@@ -22,16 +22,16 @@ See the **[Installation Guide](./documentation/installation.md)** for alternativ
 
 1. **Zero-Interruption Side Pane (`+` → Parking Lot):**
    - Open **Parking Lot** from the right-hand **Side Pane `+` menu** or **Left Sidebar** anytime—even mid-run while Antigravity is working.
-   - Type, click **🎤 Voice** (`Alt+V`, or `Win+H`), or attach screenshots via **Ctrl+V paste**, **drag & drop**, or **📷 Image** (with inline thumbnail previews and click-to-zoom lightbox).
+   - Type, click **🎤 Voice** (`Alt+V`, or `Win+H`), or attach screenshots via **Ctrl+V paste**, **drag & drop**, or **📷 Image** (with inline thumbnail previews and click-to-zoom Lightbox with `←`/`→` navigation).
    - Clicking **+ Park Idea** (`Ctrl+Enter`) persists directly to `~/.gemini/config/plugin-data/anti-parking-lot/` (`parking_lot.json` + `screenshots/`) without interrupting or queueing messages on the active agent.
-   - Unsent composer text and pasted screenshots auto-save locally (450 ms debounce) so switching tabs never loses a half-typed thought or snip.
+   - Unsent composer text, metadata, and pasted screenshots auto-save locally (450 ms debounce) so switching tabs never loses a half-typed thought or snip.
 
-2. **Send When Ready (Single or Combined):**
-   - **▶ Send Here** — Sends the parked idea (plus notes & attached screenshot paths) straight into your current conversation once Antigravity is ready.
-   - **↗ New Chat** — Spins off a brand-new conversation in the current project immediately—even while your current chat is still busy.
+2. **Send When Ready (Composer, Single Card, or Batch):**
+   - **▶ Send / ▶ Send to Chat (`Ctrl+Shift+Enter`)** — One-click sends the parked idea (plus notes & attached screenshot paths) straight into your current conversation once Antigravity is ready.
+   - **↗ New Chat** — Spins off a brand-new conversation immediately—works from both the Side Pane and the Left Sidebar (`ConversationBridge`).
    - **📎 Attach** — Attaches parked ideas (and screenshot paths) as context to your next message.
-   - **Batch Combine** — Check multiple parked ideas to merge and send them together as a numbered prompt (`▶ Send (N)` / `↗ New Chat (N)`).
-   - **? Help (`F1` / `?`)** — Built-in quick-reference guide and keyboard shortcut cheatsheet right inside the panel.
+   - **Batch Combine & Filters** — Filter by status, project, priority, or keyword (`/`), click **Select All** or check cards to **▶ Send (N)**, **↗ New Chat (N)**, **✓ Done**, **↩ Reopen**, or **🗑 Delete**.
+   - **Light/Dark Theme & Tabbed ? Help (`F1` / `?`)** — Automatically adapts to Antigravity's Light/Dark theme and includes a tabbed **Quick Start / Shortcuts / Status & Tips** guide inside the panel.
 
 ## Architecture
 
@@ -66,11 +66,12 @@ AntiParkingLot/
 │   └── diagrams/
 ├── server/
 │   ├── index.mjs                # MCP server (tools + ui://parking-lot/app.html resource)
-│   ├── store.mjs                # Atomic JSON persistence + draft auto-save
-│   └── voice.mjs                # Native Windows neural/offline speech-to-text engine
+│   ├── store.mjs                # Atomic JSON persistence, prefs, drafts & screenshots/
+│   ├── voice.mjs                # Native Windows neural/offline speech-to-text engine
+│   └── conversations.mjs        # ConversationService HTTP+JSON bridge for New Chat
 ├── ui/
-│   ├── template.html            # Host-themed Side-Pane HTML/CSS shell
-│   └── app.js                   # @modelcontextprotocol/ext-apps client + voice controls
+│   ├── template.html            # Light/Dark host-themed UI shell & tabbed Help modal
+│   └── app.js                   # @modelcontextprotocol/ext-apps client + resilient transport
 ├── dist/app.html                # Bundled single-file MCP App UI
 ├── scripts/
 │   ├── build.mjs                # esbuild single-file UI bundler

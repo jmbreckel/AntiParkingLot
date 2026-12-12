@@ -150,23 +150,24 @@ New plugins are picked up automatically by Antigravity:
 
 ## Updating
 
-1. Pull the latest changes and rebuild:
+1. Pull the latest changes, rebuild, and refresh registration:
    ```powershell
    git pull
-   npm install
-   npm run build
+   npm run install:global
    ```
-   *(If you used Option B1 copy, re-copy the updated folder into `~/.gemini/config/plugins/anti-parking-lot/`.)*
+   *(Or manually: `npm install`, `npm run build`, and if you used Option B1 copy, re-copy the updated folder into `~/.gemini/config/plugins/anti-parking-lot/`.)*
 2. Because an already-running MCP server keeps its previous process in memory, restart the `parking-lot` server from Antigravity's **MCP Servers** settings (or toggle the plugin off and back on) to load server-side changes.
 
 ---
 
 ## Storage Location & Custom Data Directory
 
-Parked ideas and auto-saved drafts are stored locally on disk at:
+Parked ideas, preferences, auto-saved drafts, and screenshot attachments are stored locally on disk at:
 
 ```text
-~/.gemini/config/plugin-data/anti-parking-lot/parking_lot.json
+~/.gemini/config/plugin-data/anti-parking-lot/
+├── parking_lot.json
+└── screenshots/
 ```
 
 Your data lives outside the plugin folder, so updating or reinstalling the plugin preserves all parked items. To use a custom storage directory, set the `PARKING_LOT_DATA_DIR` environment variable or pass `--data-dir=<path>` in `mcp_config.json`.
@@ -190,3 +191,4 @@ Your data lives outside the plugin folder, so updating or reinstalling the plugi
 | **MCP server fails to start** | Ensure `node` (v18+) is on your system `PATH` and that `npm install` was run inside the installed plugin folder so `node_modules/` exists alongside `server/index.mjs`. |
 | **Side Pane opens blank or shows an error** | Run `npm run build` to verify `dist/app.html` is generated, then restart the MCP server from **MCP Servers** settings. |
 | **Duplicate plugin warning or stale version loading** | Make sure the plugin is not registered in **both** `~/.gemini/config/plugins.json` and `~/.gemini/config/plugins/`. |
+| **▶ Send to Chat / 📎 Attach missing in Left Sidebar** | The Left Sidebar is a global cross-project view not docked to a specific thread. Use **↗ New Chat** or **📋 Copy** there, or open **`+` → Parking Lot** in the right-hand **Side Pane** beside a chat to unlock **▶ Send** and **📎 Attach**. Open **`? Help` → Status & Tips** to inspect live surface capabilities. |

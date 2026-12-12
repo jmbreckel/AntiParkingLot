@@ -13,6 +13,7 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 import { ParkingLotStore } from './store.mjs';
 import { VoiceDictationManager } from './voice.mjs';
+import { ConversationBridge } from './conversations.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -35,6 +36,16 @@ function resolveDataDir() {
 
 const store = new ParkingLotStore(resolveDataDir());
 const voice = new VoiceDictationManager();
+const conversations = new ConversationBridge();
+
+function enrichSnapshot(snap) {
+  return {
+    ...snap,
+    serverCapabilities: {
+      conversationBridge: conversations.isAvailable(),
+    },
+  };
+}
 
 const APP_URI = 'ui://parking-lot/app.html';
 
@@ -96,7 +107,7 @@ const TOOLS = [
     name: 'open_parking_lot',
     title: 'Parking Lot',
     description:
-      'Open or refresh the interactive Prompt Parking Lot panel in the side pane (or left sidebar) where the user can type or voice-dictate ideas while Antigravity is working and send them when ready.',
+      'Open or refresh the interactive Prompt Parking Lot panel in the side pane (or left sidebar) where the user can type, voice-dictate, or paste screenshots for ideas while Antigravity is working, view built-in help, and send them when ready.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -311,6 +322,17 @@ const TOOLS = [
     _meta: APP_ONLY_META,
   },
   {
+    name: 'app_save_prefs',
+    description: 'Internal UI save user preferences.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        autoDone: { type: 'boolean' },
+      },
+    },
+    _meta: APP_ONLY_META,
+  },
+  {
     name: 'app_set_status',
     description: 'Internal UI status/pin toggle (single id or batch ids).',
     inputSchema: {
@@ -379,12 +401,41 @@ const TOOLS = [
     },
     _meta: APP_ONLY_META,
   },
+  {
+    name: 'app_list_conversations',
+    description: 'Internal UI list recent Antigravity conversations for quick target selection.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        pageSize: { type: 'number' },
+        projectId: { type: 'string' },
+      },
+    },
+    _meta: APP_ONLY_META,
+  },
+  {
+    name: 'app_create_conversation',
+    description: 'Internal UI start a new Antigravity conversation with a parked prompt.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        promptText: { type: 'string' },
+        title: { type: 'string' },
+        projectId: { type: 'string' },
+        model: { type: 'string' },
+        ids: { type: 'array', items: { type: 'string' } },
+        markDone: { type: 'boolean' },
+      },
+      required: ['promptText'],
+    },
+    _meta: APP_ONLY_META,
+  },
 ];
 
 const server = new Server(
   {
     name: 'anti-parking-lot',
-    version: '1.1.0',
+    version: '1.2.0',
   },
   {
     capabilities: {
@@ -404,7 +455,7 @@ server.setRequestHandler(ListResourcesRequestSchema, async () => {
       {
         uri: APP_URI,
         name: 'Prompt Parking Lot UI',
-        description: 'Interactive Side-Pane and Sidebar UI for Prompt Parking Lot with Voice Dictation',
+        description: 'Interactive Side-Pane and Sidebar UI for Prompt Parking Lot with Voice Dictation, Screenshots, and Help',
         mimeType: 'text/html;profile=mcp-app',
         _meta: RESOURCE_UI_META,
       },
@@ -436,11 +487,13 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
   try {
     if (name === 'open_parking_lot') {
-      const snap = store.getSnapshot({
-        status: args.status || 'parked',
-        project: args.project || '',
-        search: args.search || '',
-      });
+      const snap = enrichSnapshot(
+        store.getSnapshot({
+          status: args.status || 'parked',
+          project: args.project || '',
+          search: args.search || '',
+        })
+      );
       return {
         content: [{ type: 'text', text: formatMarkdownSummary(snap, 'Prompt Parking Lot Opened') }],
         structuredContent: snap,
@@ -449,7 +502,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
     if (name === 'park_prompt') {
       const saved = store.saveItem(args);
-      const snap = store.getSnapshot({ status: 'parked', project: args.project || '' });
+      const snap = enrichSnapshot(store.getSnapshot({ status: 'parked', project: args.project || '' }));
       const ssCount = Array.isArray(saved.screenshots) ? saved.screenshots.length : 0;
       const ssNote = ssCount > 0 ? ` [${ssCount} screenshot${ssCount === 1 ? '' : 's'} attached]` : '';
       return {
@@ -464,12 +517,14 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     }
 
     if (name === 'list_parked_prompts') {
-      const snap = store.getSnapshot({
-        status: args.status || 'parked',
-        project: args.project || '',
-        priority: args.priority || '',
-        search: args.search || '',
-      });
+      const snap = enrichSnapshot(
+        store.getSnapshot({
+          status: args.status || 'parked',
+          project: args.project || '',
+          priority: args.priority || '',
+          search: args.search || '',
+        })
+      );
       return {
         content: [{ type: 'text', text: formatMarkdownSummary(snap) }],
         structuredContent: snap,
@@ -478,7 +533,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
     if (name === 'complete_parked_prompt') {
       const updated = store.updateStatus(args.id, { status: args.status || 'done' });
-      const snap = store.getSnapshot({ status: 'parked' });
+      const snap = enrichSnapshot(store.getSnapshot({ status: 'parked' }));
       return {
         content: [
           {
@@ -492,7 +547,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
     if (name === 'delete_parked_prompt') {
       const res = store.deleteItem({ id: args.id, clearDone: Boolean(args.clearDone) });
-      const snap = store.getSnapshot({ status: 'parked' });
+      const snap = enrichSnapshot(store.getSnapshot({ status: 'parked' }));
       return {
         content: [{ type: 'text', text: `Removed ${res.removedCount} item(s) from Parking Lot.` }],
         structuredContent: snap,
@@ -501,7 +556,18 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
     // App-only handlers (UI <-> MCP Server directly, zero agent interruption)
     if (name === 'app_get_state') {
-      const snap = store.getSnapshot({ status: 'all' });
+      let recentConversations = [];
+      if (conversations.isAvailable()) {
+        try {
+          recentConversations = await conversations.listConversations({ pageSize: 15, timeoutMs: 1500 });
+        } catch {
+          recentConversations = [];
+        }
+      }
+      const snap = {
+        ...enrichSnapshot(store.getSnapshot({ status: 'all' })),
+        recentConversations,
+      };
       return {
         content: [{ type: 'text', text: 'OK' }],
         structuredContent: snap,
@@ -516,9 +582,17 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       };
     }
 
+    if (name === 'app_save_prefs') {
+      const prefs = store.savePrefs(args);
+      return {
+        content: [{ type: 'text', text: 'Preferences saved' }],
+        structuredContent: { isVoiceOrDraft: true, prefs },
+      };
+    }
+
     if (name === 'app_save_item') {
       const saved = store.saveItem(args);
-      const snap = store.getSnapshot({ status: 'all' });
+      const snap = enrichSnapshot(store.getSnapshot({ status: 'all' }));
       return {
         content: [{ type: 'text', text: `Saved ${saved.id}` }],
         structuredContent: { ...snap, lastSaved: saved },
@@ -556,7 +630,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         pinned: args.pinned,
         incrementLaunch: Boolean(args.incrementLaunch),
       });
-      const snap = store.getSnapshot({ status: 'all' });
+      const snap = enrichSnapshot(store.getSnapshot({ status: 'all' }));
       return {
         content: [{ type: 'text', text: 'Updated' }],
         structuredContent: snap,
@@ -565,7 +639,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
     if (name === 'app_reorder_item') {
       store.moveItem(args.id, args.direction);
-      const snap = store.getSnapshot({ status: 'all' });
+      const snap = enrichSnapshot(store.getSnapshot({ status: 'all' }));
       return {
         content: [{ type: 'text', text: 'Reordered' }],
         structuredContent: snap,
@@ -574,7 +648,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
     if (name === 'app_delete_item') {
       store.deleteItem({ id: args.id, ids: args.ids, clearDone: Boolean(args.clearDone) });
-      const snap = store.getSnapshot({ status: 'all' });
+      const snap = enrichSnapshot(store.getSnapshot({ status: 'all' }));
       return {
         content: [{ type: 'text', text: 'Deleted' }],
         structuredContent: snap,
@@ -603,6 +677,47 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       return {
         content: [{ type: 'text', text: 'Voice stopped' }],
         structuredContent: { isVoiceOrDraft: true, voice: voiceState },
+      };
+    }
+
+    if (name === 'app_list_conversations') {
+      const list = conversations.isAvailable()
+        ? await conversations.listConversations({
+            pageSize: args.pageSize ?? 20,
+            projectId: args.projectId || '',
+          })
+        : [];
+      return {
+        content: [{ type: 'text', text: `Found ${list.length} conversation(s)` }],
+        structuredContent: {
+          isVoiceOrDraft: true,
+          conversationBridge: conversations.isAvailable(),
+          conversations: list,
+        },
+      };
+    }
+
+    if (name === 'app_create_conversation') {
+      const created = await conversations.createConversation({
+        promptText: args.promptText,
+        title: args.title || '',
+        projectId: args.projectId || '',
+        model: args.model || '',
+      });
+      const ids = Array.isArray(args.ids) ? args.ids.filter(Boolean) : [];
+      if (ids.length > 0) {
+        store.updateStatus(ids, {
+          status: args.markDone ? 'done' : undefined,
+          incrementLaunch: true,
+        });
+      }
+      const snap = enrichSnapshot(store.getSnapshot({ status: 'all' }));
+      return {
+        content: [{ type: 'text', text: `Started conversation ${created.id}` }],
+        structuredContent: {
+          ...snap,
+          createdConversation: created,
+        },
       };
     }
 

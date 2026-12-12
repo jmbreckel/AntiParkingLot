@@ -2,6 +2,23 @@
 
 All notable changes to **AntiParkingLot** (*Prompt Parking Lot*) are documented in this file.
 
+## [1.2.0] - 2026-12-12
+
+### Added
+- **Composer Quick-Send & Two-Row Layout:** Added one-click **▶ Send** (`Ctrl+Shift+Enter`), **↗ New Chat**, and **Clear** buttons directly in the composer alongside a dedicated metadata row.
+- **Global Sidebar New Chat (`ConversationBridge`):** Added `server/conversations.mjs` (`app_list_conversations` / `app_create_conversation`) so **↗ New Chat** works directly from the Left Sidebar as well as the Side Pane.
+- **Tabbed In-App Help (`? Help`):** Upgraded Help modal (`F1` / `?`) with **Quick Start**, **Shortcuts**, and **Status & Tips** tabs displaying live surface, connection, capability, and item/screenshot diagnostics.
+- **Light & Dark Theme Polish:** Added high-contrast semantic CSS tokens under `:root[data-theme="light"]` for crisp readability in both Antigravity Light and Dark themes.
+- **Filtering, Batch & Tag Controls:** Added a **Priority** filter (`#filter-priority`), **Select All / Deselect All**, batch **↩ Reopen** and **🗑 Delete**, inline **Tags** editing, sent-count pill (`▶ Sent N×`), **Reset Filters** empty-state button, and `/` search shortcut.
+- **Multi-Image Lightbox Navigation & Safe Confirmations:** Added `‹` / `›` (`ArrowLeft` / `ArrowRight`) navigation + counter in the screenshot Lightbox and 2-click inline confirmation (`Confirm?`) for card delete, batch delete, and **Clear Done**.
+- **Persistent Preferences:** Added `app_save_prefs` so the **Mark done on send** toggle persists across sessions in `parking_lot.json`.
+
+### Fixed
+- **Resilient MCP Transport & Bundling:** Switched UI bundle to IIFE (`scripts/build.mjs`) and added `createResilientTransport()` in `ui/app.js` to normalize host capabilities/context tokens safely.
+- **Inline Edit State Preservation:** Prevented pasting, dropping, or removing screenshots during inline editing from discarding unsaved prompt, project, priority, or notes edits.
+- **Pin-Group Reordering & Surface Guards:** Fixed `moveItem()` so `↑`/`↓` reorder respects pinned vs. unpinned boundaries, ensured **Send to Chat** never silently triggers a **New Chat**, and guarded Lightbox async image loading against rapid navigation races.
+- **Worker & Network Safety:** Added child process `error` handlers in `server/voice.mjs` and `AbortSignal.timeout()` guards in `server/conversations.mjs`.
+
 ## [1.1.0] - 2026-11-25
 
 ### Added

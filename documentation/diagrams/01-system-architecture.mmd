@@ -14,11 +14,13 @@ flowchart TB
         UIApp["Bundled MCP App UI (dist/app.html)"]
         MCPServer["Node.js MCP Server (server/index.mjs)"]
         Voice["VoiceDictationManager (server/voice.mjs)"]
+        Bridge["ConversationBridge (server/conversations.mjs)"]
         Store["ParkingLotStore (server/store.mjs)"]
     end
 
     subgraph OS["Local OS & Persistent Storage"]
         Mic["Windows Neural / Offline Speech-to-Text Mic"]
+        ConvSvc["Antigravity ConversationService (HTTP+JSON)"]
         JSONFile["~/.gemini/config/plugin-data/anti-parking-lot/parking_lot.json"]
         ShotsDir["~/.gemini/config/plugin-data/anti-parking-lot/screenshots/"]
         GlobalReg["~/.gemini/config/plugins.json"]
@@ -34,12 +36,14 @@ flowchart TB
     UIApp -->|"Renders inside"| Sidebar
 
     SidePane -->|"Direct app_* / voice / screenshot calls"| MCPServer
-    Sidebar -->|"Direct app_* / voice / screenshot calls"| MCPServer
+    Sidebar -->|"Direct app_* / voice / screenshot / new-chat calls"| MCPServer
     SidePane -.->|"sendMessage / updateModelContext (Only When User Clicks Send)"| ChatAgent
     ChatAgent <-->|"park_prompt / list_parked_prompts"| MCPServer
 
     MCPServer <-->|"Speech-to-text stream"| Voice
     Voice <-->|"Captures & transcribes voice"| Mic
+    MCPServer <-->|"CreateConversation / ListConversations"| Bridge
+    Bridge <-->|"Local Connect RPC"| ConvSvc
     MCPServer <-->|"Atomic temp-file + rename"| Store
-    Store <-->|"Reads & writes JSON + Draft"| JSONFile
+    Store <-->|"Reads & writes JSON, Draft & Prefs"| JSONFile
     Store <-->|"Saves & cleans up image files"| ShotsDir

@@ -43,10 +43,20 @@ sequenceDiagram
 
     Note over User,Agent: Phase 2 — User Is Ready to Send Idea(s) to Antigravity
     Agent-->>User: Finishes current task (Idle)
-    alt Single or Batch "Send Here" / "New Chat"
-        User->>Pane: Clicks "Send Here" (or selects multiple -> "Send (N)")
+    alt Composer or Card "Send to Chat" / Batch "Send (N)"
+        User->>Pane: Clicks "Send" / "Send to Chat" (or selects multiple -> "Send (N)")
         Pane->>Agent: app.sendMessage({ role: "user", content })
         Pane->>Server: app_set_status({ ids, status: "done", incrementLaunch: true })
+        Server->>Disk: Mark item(s) done & increment launchCount
+        Server-->>Pane: Refresh Parked / Done counts
+    else "New Chat" (Side Pane or Global Sidebar ConversationBridge)
+        User->>Pane: Clicks "New Chat"
+        alt Side Pane Host Supports ui/message
+            Pane->>Agent: app.sendMessage({ role: "user", target: "new" })
+        else Global Sidebar Fallback
+            Pane->>Server: app_create_conversation({ promptText, ids, markDone })
+            Server->>Agent: ConversationService.CreateConversation
+        end
         Server->>Disk: Mark item(s) done & increment launchCount
         Server-->>Pane: Refresh Parked / Done counts
     else Attach as Context to Next Message

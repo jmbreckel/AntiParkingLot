@@ -17,15 +17,15 @@
 
 ### Stage B: When You Are Ready to Send an Idea (You Choose the Conversation)
 
-When **Parking Lot** is open in the **Side Pane** next to an active chat, it knows which conversation it is docked beside and gives you **three conversation actions** on every card:
+When **Parking Lot** is open in the **Side Pane** next to an active chat (or in the **Left Sidebar**), you can dispatch ideas directly from the top composer (`▶ Send` / `↗ New Chat`) or from any parked card:
 
-| Action          | What It Does With Conversations                                                                                           | Best Used When…                                                                                                                       |
-| :-------------- | :------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------ |
-| **▶ Send Here** | Sends the prompt directly into **the current conversation** you have open (does **not** create a new conversation).       | Antigravity has finished its current task and your follow-up builds on the context of this same chat.                                 |
-| **↗ New Chat**  | **Creates a brand-new conversation** in the same workspace/project and starts running the prompt there in the background. | Your idea is an independent topic—or your current chat is still busy and you want a second agent working on the new idea in parallel. |
-| **📎 Attach**   | Attaches the parked idea as context onto your **next message in the current conversation** without sending yet.           | You want to type extra instructions in the main chat box alongside one or more parked ideas before pressing Enter.                    |
+| Action             | What It Does With Conversations                                                                                                         | Best Used When…                                                                                                                       |
+| :----------------- | :-------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+| **▶ Send / ▶ Send to Chat** | Sends the prompt (plus notes & screenshot paths) directly into **the current conversation** you have open (`Ctrl+Shift+Enter` in composer). | Antigravity has finished its current task and your follow-up builds on the context of this same chat.                                 |
+| **↗ New Chat**     | **Creates a brand-new conversation** and starts running the prompt there immediately (works in both Side Pane and Left Sidebar).         | Your idea is an independent topic—or your current chat is still busy and you want a second agent working on the new idea in parallel. |
+| **📎 Attach**      | Attaches the parked idea as context onto your **next message in the current conversation** without sending yet.                           | You want to type extra instructions in the main chat box alongside one or more parked ideas before pressing Enter.                    |
 
-> **Left Sidebar Note:** Opening **Parking Lot** full-screen from the **Left Sidebar** opens a global cross-project dashboard that isn't tied to a specific chat thread, so only **📋 Copy** and list management appear there. To use **▶ Send Here**, **↗ New Chat**, or **📎 Attach**, open **`+` → Parking Lot** in the **Side Pane** of the conversation where you're working.
+> **Left Sidebar Note:** Opening **Parking Lot** full-screen from the **Left Sidebar** opens a global cross-project dashboard that isn't tied to a specific chat thread, so **▶ Send to Chat** and **📎 Attach** are hidden there while **↗ New Chat** (via `ConversationBridge`) and **📋 Copy** remain available. To send directly into an existing thread, open **`+` → Parking Lot** in the **Side Pane** beside that chat.
 
 ---
 
@@ -58,8 +58,9 @@ If you park 2–3 related tweaks while Antigravity is running a long task, you c
 
 ## 4. Managing Your List
 
-- **Auto-Complete on Send:** Keep **Mark done on send** checked in the top bar to automatically move sent items to the **Done** tab.
-- **Reorder / Pin / Edit:** Use **`↑`** / **`↓`** to reorder, **`📌`** to pin critical ideas to the top, and **`✎`** to edit text or notes before sending.
-- **Filter & Search:** Filter by **Parked / Done / All**, select a **Project** from the dropdown, or search across prompts, notes, tags, and screenshots.
-- **In-App Help (`? Help`):** Click **? Help** in the top bar (or press **`F1`** / **`?`**) anytime to view the built-in workflow guide and keyboard shortcut reference.
+- **Auto-Complete on Send:** Keep **Mark done on send** checked in the top bar (saved persistently across sessions) to automatically move sent items to the **Done** tab.
+- **Reorder / Pin / Edit:** Use **`↑`** / **`↓`** to reorder within pinned or unpinned groups, **`📌`** to pin critical ideas to the top, and **`✎`** to edit prompt text, project, priority, notes, tags, or screenshots inline (`Ctrl+Enter` to save, `Esc` to cancel).
+- **Safe 2-Click Delete:** Deleting a card, bulk-deleting selected cards, or clicking **Clear Done** asks for a second confirmation click (`Del?` / `Confirm?`) to prevent accidental data loss.
+- **Filter & Search:** Filter by **Parked / Done / All**, **Project**, **Priority**, or instant-search (`/` shortcut) across prompts, notes, tags, and screenshots.
+- **In-App Help (`? Help`):** Click **? Help** in the top bar (or press **`F1`** / **`?`**) anytime to open the tabbed **Quick Start / Shortcuts / Status & Tips** window.
 - **Chat Shorthand (Optional):** When your agent is idle, you can also say _"park: <idea>"_ or _"open my parking lot"_ directly in chat.

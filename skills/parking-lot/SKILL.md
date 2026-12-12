@@ -5,7 +5,7 @@ description: Open, list, park, or complete deferred ideas in the Prompt Parking 
 
 # Prompt Parking Lot Skill
 
-The user primarily captures ideas directly inside the **Parking Lot** Side Pane (`+` menu → **Parking Lot**) or Left Sidebar while Antigravity is busy working so they never have to interrupt an active run. Use the `AntiParkingLot_parking-lot` MCP tools whenever they interact with their Parking Lot from chat:
+The user primarily captures ideas (text, voice dictation, and screenshots) directly inside the **Parking Lot** Side Pane (`+` menu → **Parking Lot**) or Left Sidebar while Antigravity is busy working so they never have to interrupt an active run. Use the `AntiParkingLot_parking-lot` MCP tools whenever they interact with their Parking Lot from chat:
 
 
 1. **Opening the Side-Pane UI (`open_parking_lot`):**

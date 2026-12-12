@@ -15,7 +15,7 @@ const transport = new StdioClientTransport({
   args: [serverScript, `--data-dir=${tempDataDir}`],
 });
 
-const client = new Client({ name: 'parking-lot-verifier', version: '1.1.0' }, { capabilities: {} });
+const client = new Client({ name: 'parking-lot-verifier', version: '1.2.0' }, { capabilities: {} });
 
 try {
   await client.connect(transport);
@@ -29,7 +29,7 @@ try {
     openTool._meta?.['com.google.antigravity/ui']?.entrypoints?.map((e) => e.type),
     ['aux_pane', 'global']
   );
-  for (const appTool of ['app_voice_start', 'app_voice_poll', 'app_voice_stop', 'app_upload_screenshot', 'app_get_screenshot', 'app_delete_screenshot']) {
+  for (const appTool of ['app_save_prefs', 'app_voice_start', 'app_voice_poll', 'app_voice_stop', 'app_upload_screenshot', 'app_get_screenshot', 'app_delete_screenshot', 'app_list_conversations', 'app_create_conversation']) {
     const vt = tools.find((t) => t.name === appTool);
     assert.ok(vt, `${appTool} must exist`);
     assert.deepEqual(vt._meta?.ui?.visibility, ['app']);
@@ -45,10 +45,23 @@ try {
   assert.ok(readRes.contents[0].text.includes('btn-voice'), 'Bundled app.html should contain Voice button');
   assert.ok(readRes.contents[0].text.includes('btn-screenshot'), 'Bundled app.html should contain Image button');
   assert.ok(readRes.contents[0].text.includes('btn-help'), 'Bundled app.html should contain Help button');
+  assert.ok(readRes.contents[0].text.includes('btn-composer-send'), 'Bundled app.html should contain Composer Send button');
+  assert.ok(readRes.contents[0].text.includes('btn-composer-new'), 'Bundled app.html should contain Composer New Chat button');
+  assert.ok(readRes.contents[0].text.includes('btn-composer-clear'), 'Bundled app.html should contain Composer Clear button');
+  assert.ok(readRes.contents[0].text.includes('filter-priority'), 'Bundled app.html should contain Priority filter');
   assert.ok(readRes.contents[0].text.includes('help-modal'), 'Bundled app.html should contain Help modal');
+  assert.ok(readRes.contents[0].text.includes('help-diag'), 'Bundled app.html should contain Help diagnostics panel');
+  assert.ok(readRes.contents[0].text.includes('btn-lightbox-prev'), 'Bundled app.html should contain Lightbox prev button');
+  assert.ok(readRes.contents[0].text.includes('btn-lightbox-next'), 'Bundled app.html should contain Lightbox next button');
+  assert.ok(readRes.contents[0].text.includes('[data-theme="light"]') || readRes.contents[0].text.includes('data-theme=light'), 'Bundled app.html should contain light theme overrides');
   assert.ok(readRes.contents[0].text.length > 50000, 'Bundled app.html should contain esbuild bundle');
 
-  // 3. Verify screenshot upload, draft auto-save, full retrieval & automatic cleanup on delete
+  // 3. Verify preferences persistence, screenshot upload, draft auto-save, full retrieval & automatic cleanup
+  const prefsRes = await client.callTool({
+    name: 'app_save_prefs',
+    arguments: { autoDone: false },
+  });
+  assert.equal(prefsRes.structuredContent.prefs?.autoDone, false);
   const samplePngDataUrl =
     'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
   const uploadedRes = await client.callTool({
@@ -82,8 +95,10 @@ try {
   const stateWithDraft = await client.callTool({ name: 'app_get_state', arguments: {} });
   assert.equal(stateWithDraft.structuredContent.draft?.prompt, 'Voice dictated idea while agent runs');
   assert.equal(stateWithDraft.structuredContent.draft?.screenshots?.length, 1);
+  assert.equal(stateWithDraft.structuredContent.prefs?.autoDone, false);
+  assert.ok(stateWithDraft.structuredContent.serverCapabilities !== undefined, 'app_get_state should return serverCapabilities');
 
-  // 4. Verify parking ideas with screenshots (UI app_save_item clears draft; chat park_prompt adds second item)
+  // 4. Verify parking ideas with screenshots (UI app_save_item clears draft; chat park_prompt adds items)
   const firstRes = await client.callTool({
     name: 'app_save_item',
     arguments: {
@@ -91,11 +106,13 @@ try {
       project: 'MyLibrary',
       priority: 'high',
       notes: 'catalog/opds.py',
+      pinned: true,
       screenshots: [uploadedSs],
       clearDraft: true,
     },
   });
   assert.equal(firstRes.structuredContent.draft, null, 'Draft should clear on submit');
+  assert.ok(firstRes.structuredContent.serverCapabilities !== undefined, 'app_save_item should preserve serverCapabilities');
   const firstId = firstRes.structuredContent.lastSaved.id;
   assert.equal(firstRes.structuredContent.lastSaved.screenshots?.length, 1);
   assert.ok(fs.existsSync(uploadedSs.filePath), 'Screenshot file must persist when moved from draft to item');
@@ -115,19 +132,42 @@ try {
     },
   });
   const secondId = secondRes.structuredContent.lastSaved.id;
-  assert.equal(secondRes.structuredContent.stats.parked, 2);
 
-  // 5. Verify reorder & batch status update
-  await client.callTool({
+  const thirdRes = await client.callTool({
+    name: 'park_prompt',
+    arguments: {
+      prompt: 'Add priority filter dropdown',
+      project: 'AntiParkingLot',
+      priority: 'low',
+    },
+  });
+  const thirdId = thirdRes.structuredContent.lastSaved.id;
+  assert.equal(thirdRes.structuredContent.stats.parked, 3);
+
+  // 5. Verify pin-group-respecting reorder & batch status update
+  const crossPinReorder = await client.callTool({
+    name: 'app_reorder_item',
+    arguments: { id: thirdId, direction: 'up' },
+  });
+  assert.equal(crossPinReorder.structuredContent.items[0].id, firstId, 'Pinned item must stay above unpinned items');
+
+  const sameGroupReorder = await client.callTool({
     name: 'app_reorder_item',
     arguments: { id: secondId, direction: 'up' },
   });
+  assert.deepEqual(
+    sameGroupReorder.structuredContent.items.map((x) => x.id),
+    [firstId, secondId, thirdId],
+    'Unpinned items should reorder within the unpinned group'
+  );
+
   const batchDone = await client.callTool({
     name: 'app_set_status',
-    arguments: { ids: [firstId, secondId], status: 'done', incrementLaunch: true },
+    arguments: { ids: [firstId, secondId, thirdId], status: 'done', incrementLaunch: true },
   });
+  assert.ok(batchDone.structuredContent.serverCapabilities !== undefined, 'app_set_status should preserve serverCapabilities');
   assert.equal(batchDone.structuredContent.stats.parked, 0);
-  assert.equal(batchDone.structuredContent.stats.done, 2);
+  assert.equal(batchDone.structuredContent.stats.done, 3);
 
   // 6. Verify clearDone & automatic screenshot file cleanup
   const cleared = await client.callTool({

@@ -2,7 +2,7 @@ flowchart LR
     subgraph Source["UI & Server Source"]
         AppJS["ui/app.js (@modelcontextprotocol/ext-apps)"]
         TplHTML["ui/template.html (Theme-Aware CSS Shell)"]
-        BuildScript["scripts/build.mjs (esbuild Bundler)"]
+        BuildScript["scripts/build.mjs (esbuild IIFE Bundler)"]
     end
 
     subgraph Bundle["Distributable Artifact"]

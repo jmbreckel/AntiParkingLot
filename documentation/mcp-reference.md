@@ -1,6 +1,6 @@
 # MCP & Storage Reference
 
-Technical specification for the `AntiParkingLot` MCP server (`server/index.mjs`), voice dictation engine (`server/voice.mjs`), UI resource (`ui://parking-lot/app.html`), and persistent JSON store (`server/store.mjs`).
+Technical specification for the `AntiParkingLot` MCP server (`server/index.mjs`), voice dictation engine (`server/voice.mjs`), conversation bridge (`server/conversations.mjs`), UI resource (`ui://parking-lot/app.html`), and persistent JSON store (`server/store.mjs`).
 
 ---
 
@@ -63,24 +63,27 @@ Deletes a single item by `id` or clears all completed items (`clearDone: true`).
 
 ---
 
-## 4. App-Only UI, Voice & Screenshot Tools (`visibility: ["app"]`)
+## 4. App-Only UI, Voice, Screenshot & Conversation Tools (`visibility: ["app"]`)
 
-Declared with `_meta: { ui: { visibility: ["app"] } }`. Hidden from the LLM context window and invoked directly by `dist/app.html` via `app.callServerTool(...)` so UI, screenshot, and microphone interactions never interrupt active agent turns:
+Declared with `_meta: { ui: { visibility: ["app"] } }`. Hidden from the LLM context window and invoked directly by `dist/app.html` via `app.callServerTool(...)` so UI, screenshot, conversation-bridge, and microphone interactions never interrupt active agent turns:
 
-| Tool Name               | Arguments                                                                                         | Purpose                                                                                                                  |
-| :---------------------- | :------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------- |
-| `app_get_state`         | `{}`                                                                                              | Fetches full sorted snapshot (`allItems`, `projects`, `stats`, `draft`).                                                 |
-| `app_save_draft`        | `{ prompt?, notes?, project?, priority?, pinned?, screenshots? }`                                 | Debounced (450 ms) auto-save of unsent composer text and attached screenshots.                                           |
-| `app_save_item`         | `{ id?, prompt?, title?, project?, priority?, notes?, tags?, pinned?, screenshots?, clearDraft? }` | Creates a new parked idea (clearing saved draft) or updates an existing card inline.                                     |
-| `app_set_status`        | `{ id?, ids?, status?, pinned?, incrementLaunch? }`                                               | Single or batch status/pin toggle and launch counter increment.                                                          |
-| `app_reorder_item`      | `{ id, direction: "up" \| "down" }`                                                               | Moves a parked card up or down and normalizes `sortOrder`.                                                               |
-| `app_delete_item`       | `{ id?, ids?, clearDone? }`                                                                       | Deletes one item, a batch of items, or all completed items (and cleans up unreferenced screenshot files).                |
-| `app_upload_screenshot` | `{ dataUrl, name?, width?, height?, thumbDataUrl? }`                                              | Decodes and writes a pasted/dropped/selected image to `screenshots/` (up to 15 MB) and returns metadata.                 |
-| `app_get_screenshot`    | `{ id }`                                                                                          | Reads a full-resolution screenshot from `screenshots/` as a `data:` URL for Lightbox preview.                            |
-| `app_delete_screenshot` | `{ id }`                                                                                          | Removes an unsent screenshot from `draft` and deletes its disk file if unreferenced.                                     |
-| `app_voice_start`       | `{}`                                                                                              | Starts host-side microphone speech-to-text recognition (`WinRT SpeechRecognizer` with offline `System.Speech` fallback). |
-| `app_voice_poll`        | `{ cursor? }`                                                                                     | Returns newly finalized speech segments since `cursor` plus live partial hypothesis text.                                |
-| `app_voice_stop`        | `{ cursor? }`                                                                                     | Stops active speech recognition cleanly and flushes any final recognized text.                                           |
+| Tool Name               | Arguments                                                                                           | Purpose                                                                                                                  |
+| :---------------------- | :-------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
+| `app_get_state`         | `{}`                                                                                                | Fetches full sorted snapshot (`allItems`, `projects`, `stats`, `draft`, `prefs`, `serverCapabilities`, `recentConversations`). |
+| `app_save_draft`        | `{ prompt?, notes?, project?, priority?, pinned?, screenshots? }`                                   | Debounced (450 ms) auto-save of unsent composer text and attached screenshots.                                           |
+| `app_save_prefs`        | `{ autoDone? }`                                                                                     | Persists UI preferences (such as **Mark done on send**) in `parking_lot.json`.                                         |
+| `app_save_item`         | `{ id?, prompt?, title?, project?, priority?, notes?, tags?, pinned?, screenshots?, clearDraft? }`  | Creates a new parked idea (clearing saved draft) or updates an existing card inline.                                     |
+| `app_set_status`        | `{ id?, ids?, status?, pinned?, incrementLaunch? }`                                                 | Single or batch status/pin toggle and launch counter increment.                                                          |
+| `app_reorder_item`      | `{ id, direction: "up" \| "down" }`                                                                 | Moves a parked card up or down within its pinned/unpinned group and normalizes `sortOrder`.                              |
+| `app_delete_item`       | `{ id?, ids?, clearDone? }`                                                                         | Deletes one item, a batch of items, or all completed items (and cleans up unreferenced screenshot files).                |
+| `app_upload_screenshot` | `{ dataUrl, name?, width?, height?, thumbDataUrl? }`                                                | Decodes and writes a pasted/dropped/selected image to `screenshots/` (up to 15 MB) and returns metadata.                 |
+| `app_get_screenshot`    | `{ id }`                                                                                            | Reads a full-resolution screenshot from `screenshots/` as a `data:` URL for Lightbox preview.                            |
+| `app_delete_screenshot` | `{ id }`                                                                                            | Removes an unsent screenshot from `draft` and deletes its disk file if unreferenced.                                     |
+| `app_voice_start`       | `{}`                                                                                                | Starts host-side microphone speech-to-text recognition (`WinRT SpeechRecognizer` with offline `System.Speech` fallback). |
+| `app_voice_poll`        | `{ cursor? }`                                                                                       | Returns newly finalized speech segments since `cursor` plus live partial hypothesis text.                                |
+| `app_voice_stop`        | `{ cursor? }`                                                                                       | Stops active speech recognition cleanly and flushes any final recognized text.                                           |
+| `app_list_conversations`| `{ pageSize?, projectId? }`                                                                         | Lists recent Antigravity conversations via `ConversationService` HTTP+JSON when available.                               |
+| `app_create_conversation`| `{ promptText, title?, projectId?, model?, ids?, markDone? }`                                      | Starts a brand-new Antigravity conversation with a parked prompt (supporting Global Sidebar **↗ New Chat**).             |
 
 ---
 
@@ -91,6 +94,9 @@ Default path: `~/.gemini/config/plugin-data/anti-parking-lot/parking_lot.json` a
 ```json
 {
   "version": 1,
+  "prefs": {
+    "autoDone": true
+  },
   "draft": {
     "prompt": "Unfinished dictated or typed thought...",
     "notes": "catalog/opds.py",

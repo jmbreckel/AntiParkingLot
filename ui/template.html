@@ -19,6 +19,165 @@
       --warning: #fbbf24;
       --danger: #fb7185;
       --font: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+
+      --safe-bg: rgba(56, 189, 248, 0.08);
+      --safe-border: rgba(56, 189, 248, 0.24);
+      --voice-bg: rgba(244, 63, 94, 0.1);
+      --voice-border: rgba(251, 113, 133, 0.45);
+      --voice-fg: #fda4af;
+
+      --btn-voice-bg: rgba(56, 189, 248, 0.12);
+      --btn-voice-border: rgba(56, 189, 248, 0.42);
+      --btn-voice-fg: #7dd3fc;
+      --btn-voice-active-bg: rgba(244, 63, 94, 0.22);
+      --btn-voice-active-border: rgba(251, 113, 133, 0.8);
+      --btn-voice-active-fg: #fecdd3;
+
+      --btn-photo-bg: rgba(168, 85, 247, 0.13);
+      --btn-photo-border: rgba(192, 132, 252, 0.42);
+      --btn-photo-fg: #d8b4fe;
+
+      --btn-send-bg: rgba(16, 185, 129, 0.16);
+      --btn-send-border: rgba(52, 211, 153, 0.55);
+      --btn-send-fg: #34d399;
+
+      --btn-new-bg: rgba(99, 102, 241, 0.16);
+      --btn-new-border: rgba(129, 140, 248, 0.55);
+      --btn-new-fg: #a5b4fc;
+
+      --btn-ctx-bg: rgba(251, 191, 36, 0.2);
+      --btn-ctx-border: rgba(251, 191, 36, 0.65);
+      --btn-ctx-fg: #fde047;
+
+      --btn-danger-bg: rgba(244, 63, 94, 0.12);
+      --btn-danger-border: rgba(251, 113, 133, 0.42);
+      --btn-danger-fg: #fda4af;
+
+      --btn-confirm-bg: #e11d48;
+      --btn-confirm-border: #fb7185;
+      --btn-confirm-fg: #ffffff;
+
+      --batch-bg: rgba(99, 102, 241, 0.14);
+      --batch-border: rgba(129, 140, 248, 0.5);
+      --batch-fg: #c7d2fe;
+
+      --ctx-bg: rgba(250, 204, 21, 0.12);
+      --ctx-border: rgba(250, 204, 21, 0.45);
+      --ctx-fg: #fef08a;
+
+      --pill-high-fg: #fda4af;
+      --pill-high-bg: rgba(244, 63, 94, 0.12);
+      --pill-high-border: rgba(251, 113, 133, 0.5);
+
+      --pill-low-fg: #93c5fd;
+      --pill-low-bg: rgba(59, 130, 246, 0.1);
+      --pill-low-border: rgba(96, 165, 250, 0.4);
+
+      --pill-proj-fg: #7dd3fc;
+      --pill-proj-bg: rgba(14, 165, 233, 0.12);
+      --pill-proj-border: rgba(56, 189, 248, 0.42);
+
+      --pill-pin-fg: #fde047;
+      --pill-pin-bg: rgba(250, 204, 21, 0.13);
+      --pill-pin-border: rgba(250, 204, 21, 0.5);
+
+      --pill-ss-fg: #d8b4fe;
+      --pill-ss-bg: rgba(168, 85, 247, 0.14);
+      --pill-ss-border: rgba(192, 132, 252, 0.45);
+
+      --pill-sent-fg: #6ee7b7;
+      --pill-sent-bg: rgba(16, 185, 129, 0.12);
+      --pill-sent-border: rgba(52, 211, 153, 0.42);
+
+      --toast-bg: #0f172a;
+      --toast-fg: #e2e8f0;
+      --toast-border: rgba(56, 189, 248, 0.55);
+      --overlay-bg: rgba(2, 6, 23, 0.82);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: var(--color-background-primary, #ffffff);
+      --bg-secondary: var(--color-background-secondary, #f8fafc);
+      --bg-tertiary: var(--color-background-tertiary, #f1f5f9);
+      --text-primary: var(--color-text-primary, #0f172a);
+      --text-secondary: var(--color-text-secondary, #475569);
+      --text-tertiary: var(--color-text-tertiary, #64748b);
+      --border-primary: var(--color-border-primary, rgba(15, 23, 42, 0.16));
+      --accent: #0284c7;
+
+      --safe-bg: rgba(2, 132, 199, 0.07);
+      --safe-border: rgba(2, 132, 199, 0.25);
+      --voice-bg: rgba(225, 29, 72, 0.08);
+      --voice-border: rgba(225, 29, 72, 0.35);
+      --voice-fg: #be123c;
+
+      --btn-voice-bg: rgba(2, 132, 199, 0.1);
+      --btn-voice-border: rgba(2, 132, 199, 0.38);
+      --btn-voice-fg: #0369a1;
+      --btn-voice-active-bg: rgba(225, 29, 72, 0.14);
+      --btn-voice-active-border: rgba(225, 29, 72, 0.65);
+      --btn-voice-active-fg: #9f1239;
+
+      --btn-photo-bg: rgba(126, 34, 206, 0.09);
+      --btn-photo-border: rgba(126, 34, 206, 0.34);
+      --btn-photo-fg: #7e22ce;
+
+      --btn-send-bg: rgba(4, 120, 87, 0.1);
+      --btn-send-border: rgba(4, 120, 87, 0.38);
+      --btn-send-fg: #047857;
+
+      --btn-new-bg: rgba(67, 56, 202, 0.1);
+      --btn-new-border: rgba(67, 56, 202, 0.38);
+      --btn-new-fg: #4338ca;
+
+      --btn-ctx-bg: rgba(180, 83, 9, 0.12);
+      --btn-ctx-border: rgba(180, 83, 9, 0.45);
+      --btn-ctx-fg: #92400e;
+
+      --btn-danger-bg: rgba(190, 18, 60, 0.09);
+      --btn-danger-border: rgba(190, 18, 60, 0.35);
+      --btn-danger-fg: #be123c;
+
+      --btn-confirm-bg: #be123c;
+      --btn-confirm-border: #9f1239;
+      --btn-confirm-fg: #ffffff;
+
+      --batch-bg: rgba(67, 56, 202, 0.09);
+      --batch-border: rgba(67, 56, 202, 0.35);
+      --batch-fg: #3730a3;
+
+      --ctx-bg: rgba(217, 119, 6, 0.1);
+      --ctx-border: rgba(217, 119, 6, 0.4);
+      --ctx-fg: #92400e;
+
+      --pill-high-fg: #be123c;
+      --pill-high-bg: rgba(225, 29, 72, 0.09);
+      --pill-high-border: rgba(225, 29, 72, 0.34);
+
+      --pill-low-fg: #1d4ed8;
+      --pill-low-bg: rgba(37, 99, 235, 0.09);
+      --pill-low-border: rgba(37, 99, 235, 0.34);
+
+      --pill-proj-fg: #0369a1;
+      --pill-proj-bg: rgba(2, 132, 199, 0.09);
+      --pill-proj-border: rgba(2, 132, 199, 0.34);
+
+      --pill-pin-fg: #92400e;
+      --pill-pin-bg: rgba(217, 119, 6, 0.11);
+      --pill-pin-border: rgba(217, 119, 6, 0.38);
+
+      --pill-ss-fg: #7e22ce;
+      --pill-ss-bg: rgba(126, 34, 206, 0.09);
+      --pill-ss-border: rgba(126, 34, 206, 0.34);
+
+      --pill-sent-fg: #047857;
+      --pill-sent-bg: rgba(4, 120, 87, 0.09);
+      --pill-sent-border: rgba(4, 120, 87, 0.34);
+
+      --toast-bg: #1e293b;
+      --toast-fg: #f8fafc;
+      --toast-border: #0284c7;
+      --overlay-bg: rgba(15, 23, 42, 0.58);
     }
 
     * {
@@ -99,8 +258,8 @@
       gap: 6px;
       padding: 5px 9px;
       border-radius: 8px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.24);
+      background: var(--safe-bg);
+      border: 1px solid var(--safe-border);
       color: var(--text-secondary);
       font-size: 11px;
     }
@@ -164,18 +323,24 @@
       align-items: center;
       gap: 6px;
       font-size: 11.5px;
-      color: #fda4af;
+      color: var(--voice-fg);
       padding: 3px 6px;
       border-radius: 6px;
-      background: rgba(244, 63, 94, 0.1);
-      border: 1px dashed rgba(251, 113, 133, 0.45);
+      background: var(--voice-bg);
+      border: 1px dashed var(--voice-border);
     }
 
-    .composer-row {
+    .composer-row,
+    .composer-meta-row,
+    .composer-action-row {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .composer-action-row {
+      justify-content: space-between;
     }
 
     .input-sm,
@@ -230,21 +395,21 @@
     }
 
     .btn-voice {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: rgba(56, 189, 248, 0.42);
-      color: #7dd3fc;
+      background: var(--btn-voice-bg);
+      border-color: var(--btn-voice-border);
+      color: var(--btn-voice-fg);
     }
 
     .btn-photo {
-      background: rgba(168, 85, 247, 0.13);
-      border-color: rgba(192, 132, 252, 0.42);
-      color: #d8b4fe;
+      background: var(--btn-photo-bg);
+      border-color: var(--btn-photo-border);
+      color: var(--btn-photo-fg);
     }
 
     .btn-voice.active {
-      background: rgba(244, 63, 94, 0.22);
-      border-color: rgba(251, 113, 133, 0.8);
-      color: #fecdd3;
+      background: var(--btn-voice-active-bg);
+      border-color: var(--btn-voice-active-border);
+      color: var(--btn-voice-active-fg);
       animation: voicePulse 1.3s infinite ease-in-out;
     }
 
@@ -254,27 +419,33 @@
     }
 
     .btn-send {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(52, 211, 153, 0.55);
-      color: #34d399;
+      background: var(--btn-send-bg);
+      border-color: var(--btn-send-border);
+      color: var(--btn-send-fg);
     }
 
     .btn-newchat {
-      background: rgba(99, 102, 241, 0.16);
-      border-color: rgba(129, 140, 248, 0.55);
-      color: #a5b4fc;
+      background: var(--btn-new-bg);
+      border-color: var(--btn-new-border);
+      color: var(--btn-new-fg);
     }
 
     .btn-ctx-active {
-      background: rgba(251, 191, 36, 0.2);
-      border-color: rgba(251, 191, 36, 0.65);
-      color: #fde047;
+      background: var(--btn-ctx-bg);
+      border-color: var(--btn-ctx-border);
+      color: var(--btn-ctx-fg);
     }
 
     .btn-danger {
-      background: rgba(244, 63, 94, 0.12);
-      border-color: rgba(251, 113, 133, 0.42);
-      color: #fda4af;
+      background: var(--btn-danger-bg);
+      border-color: var(--btn-danger-border);
+      color: var(--btn-danger-fg);
+    }
+
+    .btn-confirm {
+      background: var(--btn-confirm-bg);
+      border-color: var(--btn-confirm-border);
+      color: var(--btn-confirm-fg);
     }
 
     .btn-icon {
@@ -290,14 +461,14 @@
       flex-wrap: wrap;
       padding: 7px 10px;
       border-radius: 9px;
-      background: rgba(99, 102, 241, 0.14);
-      border: 1px solid rgba(129, 140, 248, 0.5);
+      background: var(--batch-bg);
+      border: 1px solid var(--batch-border);
     }
 
     .batch-title {
       font-size: 11.5px;
       font-weight: 700;
-      color: #c7d2fe;
+      color: var(--batch-fg);
     }
 
     .filter-bar {
@@ -391,33 +562,39 @@
     }
 
     .pill-high {
-      color: #fda4af;
-      border-color: rgba(251, 113, 133, 0.5);
-      background: rgba(244, 63, 94, 0.12);
+      color: var(--pill-high-fg);
+      border-color: var(--pill-high-border);
+      background: var(--pill-high-bg);
     }
 
     .pill-low {
-      color: #93c5fd;
-      border-color: rgba(96, 165, 250, 0.4);
-      background: rgba(59, 130, 246, 0.1);
+      color: var(--pill-low-fg);
+      border-color: var(--pill-low-border);
+      background: var(--pill-low-bg);
     }
 
     .pill-proj {
-      color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.42);
-      background: rgba(14, 165, 233, 0.12);
+      color: var(--pill-proj-fg);
+      border-color: var(--pill-proj-border);
+      background: var(--pill-proj-bg);
     }
 
     .pill-pin {
-      color: #fde047;
-      border-color: rgba(250, 204, 21, 0.5);
-      background: rgba(250, 204, 21, 0.13);
+      color: var(--pill-pin-fg);
+      border-color: var(--pill-pin-border);
+      background: var(--pill-pin-bg);
     }
 
     .pill-ss {
-      color: #d8b4fe;
-      border-color: rgba(192, 132, 252, 0.45);
-      background: rgba(168, 85, 247, 0.14);
+      color: var(--pill-ss-fg);
+      border-color: var(--pill-ss-border);
+      background: var(--pill-ss-bg);
+    }
+
+    .pill-sent {
+      color: var(--pill-sent-fg);
+      border-color: var(--pill-sent-border);
+      background: var(--pill-sent-bg);
     }
 
     .ss-strip {
@@ -517,14 +694,14 @@
       gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
-      color: var(--text-secondary);
+      color: #e2e8f0;
       font-size: 11.5px;
     }
 
     .help-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.82);
+      background: var(--overlay-bg);
       z-index: 1001;
       display: none;
       align-items: center;
@@ -534,7 +711,7 @@
 
     .help-dialog {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: calc(100vh - 24px);
       overflow-y: auto;
       background: var(--bg-secondary);
@@ -545,6 +722,65 @@
       flex-direction: column;
       gap: 11px;
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+    }
+
+    .help-tabs {
+      display: inline-flex;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-primary);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+      align-self: flex-start;
+    }
+
+    .help-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .help-tab-btn.active {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .help-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .help-panel.active {
+      display: flex;
+    }
+
+    .help-diag-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 5px 12px;
+      align-items: center;
+      font-size: 11.5px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-primary);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .help-diag-key {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .help-diag-val {
+      color: var(--text-primary);
+      word-break: break-word;
     }
 
     .help-head {
@@ -686,9 +922,9 @@
       position: fixed;
       bottom: 12px;
       right: 12px;
-      background: #0f172a;
-      color: #e2e8f0;
-      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: var(--toast-bg);
+      color: var(--toast-fg);
+      border: 1px solid var(--toast-border);
       border-radius: 8px;
       padding: 6px 11px;
       font-size: 12px;
@@ -705,9 +941,9 @@
       gap: 8px;
       padding: 6px 10px;
       border-radius: 8px;
-      background: rgba(250, 204, 21, 0.12);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      color: #fef08a;
+      background: var(--ctx-bg);
+      border: 1px solid var(--ctx-border);
+      color: var(--ctx-fg);
       font-size: 11.5px;
     }
 
@@ -749,8 +985,8 @@
     </div>
 
     <div class="safe-note">
-      <span>🛡️ Type, speak, or paste screenshots (<b>Ctrl+V</b>) while Antigravity works — nothing sends until you click <b>Send</b>.</span>
-      <span class="draft-indicator" id="draft-status"></span>
+      <span id="safe-note-text">🛡️ Type, speak, or paste screenshots (<b>Ctrl+V</b>) while Antigravity works — nothing sends until you click <b>Send</b>.</span>
+      <span class="draft-indicator" id="draft-status" aria-live="polite"></span>
     </div>
 
     <div class="ctx-banner" id="ctx-banner">
@@ -760,25 +996,34 @@
 
     <!-- Quick Park Composer -->
     <div class="composer" id="composer-box">
-      <textarea id="input-prompt" placeholder="Type, click 🎤 Voice, or paste/drop a screenshot (Ctrl+V)… (Ctrl+Enter to park)"></textarea>
+      <textarea id="input-prompt" aria-label="Prompt idea text" placeholder="Type, click 🎤 Voice, or paste/drop a screenshot (Ctrl+V)… (Ctrl+Enter to park · Ctrl+Shift+Enter to send)"></textarea>
       <div class="voice-live-preview" id="voice-preview"></div>
       <div class="ss-strip" id="composer-screenshots" style="display: none;"></div>
-      <div class="composer-row">
-        <input type="text" id="input-project" class="input-sm" list="project-datalist" placeholder="Project (optional)" style="flex: 1 1 110px; min-width: 100px;" />
+      <div class="composer-meta-row">
+        <input type="text" id="input-project" class="input-sm" list="project-datalist" aria-label="Project tag" placeholder="Project (optional)" style="flex: 1 1 110px; min-width: 100px;" />
         <datalist id="project-datalist"></datalist>
-        <select id="input-priority" title="Priority">
+        <select id="input-priority" aria-label="Priority" title="Priority">
           <option value="normal">⚡ Normal</option>
           <option value="high">🔥 High</option>
           <option value="low">🧊 Low</option>
         </select>
-        <input type="text" id="input-notes" class="input-sm" placeholder="Optional note…" style="flex: 2 1 120px; min-width: 105px;" />
+        <input type="text" id="input-notes" class="input-sm" aria-label="Optional context note" placeholder="Optional note…" style="flex: 2 1 130px; min-width: 110px;" />
         <label class="chk-label" title="Pin to top">
-          <input type="checkbox" id="input-pinned" /> 📌
+          <input type="checkbox" id="input-pinned" /> 📌 Pin
         </label>
-        <input type="file" id="input-screenshot" accept="image/*" multiple style="display: none;" />
-        <button type="button" class="btn btn-photo" id="btn-screenshot" title="Attach screenshot or image (or paste with Ctrl+V / drag & drop)">📷 Image</button>
-        <button type="button" class="btn btn-voice" id="btn-voice" title="Dictate idea with voice-to-text (Alt+V, or Win+H)">🎤 Voice</button>
-        <button type="button" class="btn btn-primary" id="btn-park">+ Park Idea</button>
+      </div>
+      <div class="composer-action-row">
+        <div class="action-group">
+          <input type="file" id="input-screenshot" accept="image/*" multiple style="display: none;" />
+          <button type="button" class="btn btn-photo" id="btn-screenshot" title="Attach screenshot or image (or paste with Ctrl+V / drag & drop)">📷 Image</button>
+          <button type="button" class="btn btn-voice" id="btn-voice" title="Dictate idea with voice-to-text (Alt+V, or Win+H)">🎤 Voice</button>
+          <button type="button" class="btn" id="btn-composer-clear" style="display: none;" title="Clear current draft and screenshots">Clear</button>
+        </div>
+        <div class="action-group">
+          <button type="button" class="btn btn-primary" id="btn-park" title="Park idea for later without interrupting active run (Ctrl+Enter)">+ Park Idea</button>
+          <button type="button" class="btn btn-send" id="btn-composer-send" title="One-click send straight to the current conversation (Ctrl+Shift+Enter)">▶ Send</button>
+          <button type="button" class="btn btn-newchat" id="btn-composer-new" title="One-click launch in a brand-new conversation">↗ New Chat</button>
+        </div>
       </div>
     </div>
 
@@ -790,22 +1035,33 @@
         <button type="button" class="btn btn-newchat" id="btn-batch-new" title="Start a new chat with all selected ideas combined">↗ New Chat</button>
         <button type="button" class="btn" id="btn-batch-copy" title="Copy selected ideas as a numbered list">📋 Copy</button>
         <button type="button" class="btn" id="btn-batch-done" title="Mark selected ideas Done">✓ Done</button>
-        <button type="button" class="btn btn-icon" id="btn-batch-clear" title="Clear selection">✕</button>
+        <button type="button" class="btn" id="btn-batch-reopen" style="display: none;" title="Reopen selected Done ideas back to Parked">↩ Reopen</button>
+        <button type="button" class="btn btn-danger" id="btn-batch-delete" title="Delete selected ideas">🗑 Delete</button>
+        <button type="button" class="btn btn-icon" id="btn-batch-clear" aria-label="Clear selection" title="Clear selection">✕</button>
       </div>
     </div>
 
     <!-- Filter & Search Bar -->
     <div class="filter-bar">
-      <div class="tabs">
-        <button type="button" class="tab-btn active" data-tab="parked" id="tab-parked">Parked (0)</button>
-        <button type="button" class="tab-btn" data-tab="done" id="tab-done">Done (0)</button>
-        <button type="button" class="tab-btn" data-tab="all" id="tab-all">All (0)</button>
+      <div class="action-group">
+        <div class="tabs" role="tablist" aria-label="Filter ideas by status">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="parked" id="tab-parked">Parked (0)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="done" id="tab-done">Done (0)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="all" id="tab-all">All (0)</button>
+        </div>
+        <button type="button" class="btn btn-icon" id="btn-select-all" style="display: none;" title="Select or deselect all visible ideas">Select All</button>
       </div>
-      <div class="action-group" style="flex: 1 1 180px; justify-content: flex-end;">
-        <select id="filter-project" title="Filter by project" style="max-width: 135px;">
+      <div class="action-group" style="flex: 1 1 200px; justify-content: flex-end;">
+        <select id="filter-project" aria-label="Filter by project" title="Filter by project" style="max-width: 130px;">
           <option value="">All Projects</option>
         </select>
-        <input type="search" id="filter-search" class="input-sm" placeholder="Search…" style="flex: 1 1 100px; min-width: 90px; max-width: 180px;" />
+        <select id="filter-priority" aria-label="Filter by priority" title="Filter by priority" style="max-width: 112px;">
+          <option value="">All Priorities</option>
+          <option value="high">🔥 High</option>
+          <option value="normal">⚡ Normal</option>
+          <option value="low">🧊 Low</option>
+        </select>
+        <input type="search" id="filter-search" class="input-sm" aria-label="Search parked ideas" placeholder="Search… (/)" style="flex: 1 1 95px; min-width: 85px; max-width: 170px;" />
         <button type="button" class="btn btn-danger btn-icon" id="btn-clear-done" style="display: none;" title="Delete all Done items">Clear Done</button>
       </div>
     </div>
@@ -819,65 +1075,105 @@
       <div class="help-head">
         <div class="help-title" id="help-dialog-title">
           <span>Prompt Parking Lot — Help</span>
-          <span class="help-ver">v1.1.0</span>
+          <span class="help-ver">v1.2.0</span>
         </div>
-        <button type="button" class="btn btn-icon" id="btn-help-close" title="Close Help (Esc)">✕</button>
+        <button type="button" class="btn btn-icon" id="btn-help-close" aria-label="Close Help" title="Close Help (Esc)">✕</button>
       </div>
 
-      <div class="help-sec">
-        <h4>🛡️ Zero-Interruption Scratchpad</h4>
-        <p>
-          Capture follow-up ideas anytime while Antigravity is busy working. Everything you type, speak, or paste stays local on disk and <b>never interrupts or queues behind an active agent run</b> until you click a Send button. Unsent drafts and screenshots auto-save after 450 ms.
-        </p>
+      <div class="help-tabs" role="tablist" aria-label="Help sections">
+        <button type="button" class="help-tab-btn active" role="tab" aria-selected="true" data-help-tab="quickstart">Quick Start</button>
+        <button type="button" class="help-tab-btn" role="tab" aria-selected="false" data-help-tab="shortcuts">Shortcuts</button>
+        <button type="button" class="help-tab-btn" role="tab" aria-selected="false" data-help-tab="diagnostics">Status &amp; Tips</button>
       </div>
 
-      <div class="help-sec">
-        <h4>📷 Screenshots &amp; 🎤 Voice Dictation</h4>
-        <ul>
-          <li><b>Screenshots:</b> Press <kbd>Ctrl</kbd>+<kbd>V</kbd> right after taking a snip (<kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>), drag &amp; drop images onto the composer (or an active edit card), or click <b>📷 Image</b>. Click any thumbnail to inspect full-size. You can park a screenshot with or without text.</li>
-          <li><b>Voice Dictation:</b> Click <b>🎤 Voice</b> (<kbd>Alt</kbd>+<kbd>V</kbd>) for built-in neural/offline speech-to-text, or press <kbd>Win</kbd>+<kbd>H</kbd> (<kbd>Fn</kbd><kbd>Fn</kbd> on Mac) for OS dictation.</li>
-        </ul>
-      </div>
+      <div class="help-panel active" id="help-panel-quickstart">
+        <div class="help-sec">
+          <h4>🛡️ Zero-Interruption Scratchpad</h4>
+          <p>
+            Capture follow-up ideas anytime while Antigravity is busy working. Everything you type, speak, or paste stays local on disk and <b>never interrupts or queues behind an active agent run</b> until you click a Send button. Unsent drafts and screenshots auto-save after 450 ms.
+          </p>
+        </div>
 
-      <div class="help-sec">
-        <h4>🚀 Sending Ideas When Ready (Side Pane)</h4>
-        <ul>
-          <li><b>▶ Send Here:</b> Sends the prompt (plus notes &amp; attached screenshot paths) straight into your <b>current conversation</b>.</li>
-          <li><b>↗ New Chat:</b> Starts a <b>separate conversation</b> in this project immediately—even while your current chat is still busy.</li>
-          <li><b>📎 Attach:</b> Attaches one or more parked ideas as context onto your <b>next chat message</b>.</li>
-          <li><b>Batch Combine:</b> Check multiple cards to merge and send them together as a numbered prompt (<b>▶ Send (N)</b> / <b>↗ New Chat (N)</b>).</li>
-        </ul>
-      </div>
+        <div class="help-sec">
+          <h4>📷 Screenshots &amp; 🎤 Voice Dictation</h4>
+          <ul>
+            <li><b>Screenshots:</b> Press <kbd>Ctrl</kbd>+<kbd>V</kbd> right after taking a snip (<kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>), drag &amp; drop images onto the composer (or an active edit card), or click <b>📷 Image</b>. Click any thumbnail to inspect full-size (use <kbd>←</kbd>/<kbd>→</kbd> to browse multiple images).</li>
+            <li><b>Voice Dictation:</b> Click <b>🎤 Voice</b> (<kbd>Alt</kbd>+<kbd>V</kbd>) for built-in neural/offline speech-to-text, or press <kbd>Win</kbd>+<kbd>H</kbd> (<kbd>Fn</kbd><kbd>Fn</kbd> on Mac) for OS dictation.</li>
+          </ul>
+        </div>
 
-      <div class="help-sec">
-        <h4>⌨️ Keyboard Shortcuts</h4>
-        <div class="kbd-grid">
-          <span><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span><span>Park current idea (<kbd>Cmd</kbd>+<kbd>Enter</kbd> on Mac)</span>
-          <span><kbd>Ctrl</kbd>+<kbd>V</kbd></span><span>Paste clipboard screenshot into composer or edit box</span>
-          <span><kbd>Alt</kbd>+<kbd>V</kbd></span><span>Start / stop voice dictation</span>
-          <span><kbd>F1</kbd> or <kbd>?</kbd></span><span>Toggle this Help window (<kbd>Esc</kbd> to close)</span>
+        <div class="help-sec">
+          <h4>🚀 One-Click Send, New Chat &amp; Attach</h4>
+          <ul>
+            <li><b>▶ Send / ▶ Send to Chat:</b> Sends the prompt (plus notes &amp; attached screenshot paths) straight into your <b>current conversation</b> from either the composer or any card (Side Pane).</li>
+            <li><b>↗ New Chat:</b> Starts a <b>brand-new conversation</b> immediately—works in both the Side Pane and the Left Sidebar (when ConversationService is available).</li>
+            <li><b>📎 Attach:</b> Attaches one or more parked ideas as context onto your <b>next chat message</b>.</li>
+            <li><b>Batch Combine:</b> Check multiple cards (or click <b>Select All</b>) to merge and send together, reopen, or bulk-delete.</li>
+          </ul>
         </div>
       </div>
 
-      <div class="help-sec">
-        <h4>💾 Local Data Storage</h4>
-        <p>
-          Stored locally in <code>~/.gemini/config/plugin-data/anti-parking-lot/</code> (<code>parking_lot.json</code> + <code>screenshots/</code>). Deleting an idea automatically removes its unreferenced screenshot files.
-        </p>
+      <div class="help-panel" id="help-panel-shortcuts">
+        <div class="help-sec">
+          <h4>⌨️ Keyboard Shortcuts</h4>
+          <div class="kbd-grid">
+            <span><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span><span>Park current idea or save active card edit (<kbd>Cmd</kbd>+<kbd>Enter</kbd> on Mac)</span>
+            <span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd></span><span>One-click send composer idea to current chat</span>
+            <span><kbd>Ctrl</kbd>+<kbd>V</kbd></span><span>Paste clipboard screenshot into composer or edit box</span>
+            <span><kbd>Alt</kbd>+<kbd>V</kbd></span><span>Start / stop voice dictation</span>
+            <span><kbd>/</kbd></span><span>Focus search filter (when not typing)</span>
+            <span><kbd>←</kbd> / <kbd>→</kbd></span><span>Previous / next screenshot inside Lightbox</span>
+            <span><kbd>F1</kbd> or <kbd>?</kbd></span><span>Toggle this Help window</span>
+            <span><kbd>Esc</kbd></span><span>Close Lightbox, close Help, or cancel inline card edit</span>
+          </div>
+        </div>
+
+        <div class="help-sec">
+          <h4>💬 Chat Shorthand (When Agent Is Idle)</h4>
+          <ul>
+            <li><code>"Open my Prompt Parking Lot"</code> — opens or refreshes the Side Pane.</li>
+            <li><code>"Park: &lt;idea&gt;"</code> — saves an idea directly from chat with priority, notes, and optional screenshot paths.</li>
+            <li><code>"Show my parked prompts"</code> — lists queued ideas and attached screenshot paths in chat.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="help-panel" id="help-panel-diagnostics">
+        <div class="help-sec">
+          <h4>🔌 Live Surface &amp; Connection Status</h4>
+          <div class="help-diag-grid" id="help-diag"></div>
+        </div>
+
+        <div class="help-sec">
+          <h4>💡 Side Pane vs. Left Sidebar</h4>
+          <p>
+            The <b>Side Pane</b> (<code>+ → Parking Lot</code>) docks beside your active chat, enabling <b>▶ Send to Chat</b> and <b>📎 Attach</b>. Opening <b>Parking Lot</b> from the <b>Left Sidebar</b> shows a cross-project dashboard with <b>↗ New Chat</b> and <b>📋 Copy</b>.
+          </p>
+        </div>
+
+        <div class="help-sec">
+          <h4>💾 Local Data Storage</h4>
+          <p>
+            Stored locally in <code>~/.gemini/config/plugin-data/anti-parking-lot/</code> (<code>parking_lot.json</code> + <code>screenshots/</code>). Deleting an idea or clearing done items automatically deletes unreferenced screenshot files.
+          </p>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="lightbox" id="lightbox-modal">
+  <div class="lightbox" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Screenshot preview">
     <img id="lightbox-img" alt="Screenshot preview" />
     <div class="lightbox-bar">
+      <button type="button" class="btn btn-icon" id="btn-lightbox-prev" aria-label="Previous screenshot" title="Previous (Left Arrow)" style="display: none;">‹</button>
+      <span id="lightbox-counter" style="display: none;"></span>
+      <button type="button" class="btn btn-icon" id="btn-lightbox-next" aria-label="Next screenshot" title="Next (Right Arrow)" style="display: none;">›</button>
       <span id="lightbox-caption"></span>
       <button type="button" class="btn" id="btn-lightbox-path">📋 Copy Path</button>
       <button type="button" class="btn btn-danger" id="btn-lightbox-close">✕ Close</button>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- INLINED_BUNDLE -->
 </body>

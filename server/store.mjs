@@ -283,20 +283,21 @@ export class ParkingLotStore {
   _readRaw() {
     try {
       if (!fs.existsSync(this.filePath)) {
-        return { version: 1, items: [], draft: null };
+        return { version: 1, items: [], draft: null, prefs: { autoDone: true } };
       }
       const raw = fs.readFileSync(this.filePath, 'utf8');
       const parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.items)) {
-        return { version: 1, items: [], draft: null };
+        return { version: 1, items: [], draft: null, prefs: { autoDone: true } };
       }
       return {
         version: parsed.version || 1,
         items: parsed.items,
         draft: parsed.draft || null,
+        prefs: { autoDone: parsed?.prefs?.autoDone !== false },
       };
     } catch {
-      return { version: 1, items: [], draft: null };
+      return { version: 1, items: [], draft: null, prefs: { autoDone: true } };
     }
   }
 
@@ -392,6 +393,7 @@ export class ParkingLotStore {
       allItems: allSorted,
       projects: Array.from(projectsSet).sort((a, b) => a.localeCompare(b)),
       draft: hydratedDraft,
+      prefs: { autoDone: raw.prefs?.autoDone !== false },
       stats: {
         total: allSorted.length,
         parked: parkedCount,
@@ -405,6 +407,16 @@ export class ParkingLotStore {
         search: filters.search || '',
       },
     };
+  }
+
+  savePrefs(patch = {}) {
+    const raw = this._readRaw();
+    raw.prefs = {
+      ...(raw.prefs || {}),
+      ...(patch.autoDone !== undefined ? { autoDone: Boolean(patch.autoDone) } : {}),
+    };
+    this._writeRaw(raw);
+    return raw.prefs;
   }
 
   saveDraft(draft = {}) {
@@ -583,21 +595,29 @@ export class ParkingLotStore {
     const parked = this._sortItems(raw.items.filter((x) => x.status === 'parked'));
     const done = this._sortItems(raw.items.filter((x) => x.status === 'done'));
 
-    const idx = parked.findIndex((x) => x.id === id);
+    const pinnedGroup = parked.filter((x) => Boolean(x.pinned));
+    const unpinnedGroup = parked.filter((x) => !x.pinned);
+
+    let group = pinnedGroup;
+    let idx = pinnedGroup.findIndex((x) => x.id === id);
+    if (idx < 0) {
+      group = unpinnedGroup;
+      idx = unpinnedGroup.findIndex((x) => x.id === id);
+    }
     if (idx < 0) return null;
 
     const targetIdx = direction === 'up' ? idx - 1 : idx + 1;
-    if (targetIdx < 0 || targetIdx >= parked.length) return parked[idx];
+    if (targetIdx < 0 || targetIdx >= group.length) return group[idx];
 
-    const swapped = [...parked];
-    const [moved] = swapped.splice(idx, 1);
-    swapped.splice(targetIdx, 0, moved);
+    const [moved] = group.splice(idx, 1);
+    group.splice(targetIdx, 0, moved);
 
-    swapped.forEach((item, i) => {
+    const combinedParked = [...pinnedGroup, ...unpinnedGroup];
+    combinedParked.forEach((item, i) => {
       item.sortOrder = (i + 1) * 10;
     });
 
-    raw.items = [...swapped, ...done];
+    raw.items = [...combinedParked, ...done];
     this._writeRaw(raw);
     return moved;
   }

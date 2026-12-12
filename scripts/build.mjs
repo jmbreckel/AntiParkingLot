@@ -9,7 +9,7 @@ const rootDir = path.resolve(__dirname, '..');
 const result = await esbuild.build({
   entryPoints: [path.join(rootDir, 'ui', 'app.js')],
   bundle: true,
-  format: 'esm',
+  format: 'iife',
   platform: 'browser',
   target: ['es2022'],
   minify: true,
@@ -18,10 +18,10 @@ const result = await esbuild.build({
 
 const jsCode = result.outputFiles[0].text;
 const template = fs.readFileSync(path.join(rootDir, 'ui', 'template.html'), 'utf8');
-const safeInlineJs = jsCode.replace(/<\/script>/gi, '<\\/script>');
+const safeInlineJs = jsCode.replace(/<\/script>/gi, () => '<\\/script>');
 const finalHtml = template.replace(
   '<!-- INLINED_BUNDLE -->',
-  `<script type="module">\n${safeInlineJs}\n</script>`
+  () => `<script>\n${safeInlineJs}\n</script>`
 );
 
 const distDir = path.join(rootDir, 'dist');

@@ -188,6 +188,15 @@ export class VoiceDictationManager {
       }
     );
 
+    this.proc.on('error', (err) => {
+      if (!this.error) {
+        this.error = err?.message || 'Failed to start speech worker';
+      }
+      this.active = false;
+      this.proc = null;
+      this._cleanupStopFile();
+    });
+
     this.proc.stdout.setEncoding('utf8');
     this.proc.stdout.on('data', (chunk) => {
       this.stdoutBuf += chunk;
@@ -265,10 +274,12 @@ export class VoiceDictationManager {
           } catch {}
           resolve();
         }, 1600);
-        this.proc.once('exit', () => {
+        const done = () => {
           clearTimeout(timer);
           resolve();
-        });
+        };
+        this.proc.once('exit', done);
+        this.proc.once('error', done);
       });
     }
 
